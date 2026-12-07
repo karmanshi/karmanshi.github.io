@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karmanshi Shrivastava | Python Backend Developer</title>
+<meta name="description" content="Portfolio of Karmanshi Shrivastava, a Python backend developer building Django REST APIs and data tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F6;--surface:#FFFFFF;--ink:#14202B;--muted:#53626F;--line:#CFD8E1;
+  --accent:#2347D9;--accent-ink:#FFFFFF;--hi:#FFD66B;
+  --code-bg:#14202B;--code-ink:#DDE7F0;--code-key:#8FB0FF;--code-str:#FFD66B;--code-num:#7FE0B5;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101923;--surface:#17232F;--ink:#E7EEF4;--muted:#9AABB9;--line:#2A3A49;
+    --accent:#8FB0FF;--accent-ink:#101923;--hi:#FFD66B;--code-bg:#0B141D;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101923;--surface:#17232F;--ink:#E7EEF4;--muted:#9AABB9;--line:#2A3A49;
+  --accent:#8FB0FF;--accent-ink:#101923;--hi:#FFD66B;--code-bg:#0B141D;color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.mark{font:800 1.05rem var(--display);text-decoration:none;color:var(--ink);letter-spacing:-.01em}
+nav{display:flex;gap:20px;align-items:center;font-size:.95rem}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--ink)}
+.toggle{font:500 .85rem var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.toggle:hover{border-color:var(--accent)}
+@media(max-width:720px){nav a.hide{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;padding:72px 0 80px}
+h1{font:800 clamp(2.4rem,5.4vw,4.1rem)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 22px;max-width:14ch}
+.lede{color:var(--muted);max-width:52ch;margin:0 0 30px}
+.who{font:500 .95rem var(--mono);color:var(--muted);margin:0 0 18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.btn:hover{transform:translateY(-1px)}
+
+.gen{background:var(--code-bg);color:var(--code-ink);border-radius:16px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(10,20,40,.55)}
+.gen-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1);font:500 .8rem var(--mono);color:#9FB2C4}
+.gen-top label{display:flex;align-items:center;gap:8px}
+.gen-top input{width:84px;font:500 .85rem var(--mono);background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:4px 8px}
+.gen-top button{font:500 .8rem var(--mono);background:var(--hi);color:#14202B;border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
+pre{margin:0;padding:20px 18px;font:400 .92rem/1.7 var(--mono);overflow-x:auto;min-height:230px}
+.ln{display:block;white-space:pre;animation:in .35s both;animation-delay:calc(var(--i)*55ms)}
+@keyframes in{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.k{color:var(--code-key)}.s{color:var(--code-str)}.n{color:var(--code-num)}
+.gen-note{margin:0;padding:12px 16px;border-top:1px solid rgba(255,255,255,.1);font-size:.82rem;line-height:1.5;color:#9FB2C4}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:40px;padding:48px 0 56px}h1{max-width:none}}
+
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font:800 clamp(1.7rem,3vw,2.2rem)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 36px;max-width:60ch}
+h3{font:700 1.25rem/1.25 var(--display);margin:0}
+.meta{font:500 .85rem var(--mono);color:var(--muted)}
+ul.pts{margin:14px 0 0;padding-left:1.15em}
+ul.pts li{margin:7px 0;max-width:68ch}
+
+.job{position:relative;border-left:2px solid var(--accent);padding:0 0 0 28px;margin-left:6px}
+.job::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.job .where{color:var(--muted);margin:2px 0 0}
+
+.projects{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px}
+.proj.main{border-left:6px solid var(--accent)}
+.proj p{margin:10px 0 0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.tags li{font:500 .78rem var(--mono);padding:4px 10px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.proj .links{margin-top:18px;font-weight:600}
+@media(max-width:860px){.projects{grid-template-columns:1fr}}
+
+dl.skills{margin:0;display:grid;grid-template-columns:minmax(150px,220px) 1fr;border-top:1px solid var(--line)}
+dl.skills dt,dl.skills dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+dl.skills dt{font:700 1rem var(--display)}
+dl.skills dd{color:var(--muted)}
+@media(max-width:600px){dl.skills{grid-template-columns:1fr}dl.skills dt{border-bottom:0;padding-bottom:0}}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+@media(max-width:760px){.two{grid-template-columns:1fr;gap:36px}}
+.edu{margin:0 0 22px}.edu p{margin:2px 0 0;color:var(--muted)}
+ul.plain{list-style:none;margin:0;padding:0}
+ul.plain li{padding:10px 0;border-bottom:1px solid var(--line)}
+
+.contact{background:var(--accent);color:var(--accent-ink);border-radius:20px;padding:48px 36px;margin:24px 0 56px}
+.contact h2{margin:0 0 10px}
+.contact p{margin:0 0 22px;max-width:50ch}
+.contact a{color:var(--accent-ink);font-weight:600}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px 28px}
+footer{padding:0 0 32px;color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){.ln{animation:none}html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="#top">Karmanshi Shrivastava</a>
+    <nav aria-label="Main">
+      <a class="hide" href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a class="hide" href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <button class="toggle" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <div>
+      <p class="who">Python backend developer, Bengaluru</p>
+      <h1>I build Python backends and the data tools around them.</h1>
+      <p class="lede">Nearly two years of building REST APIs with Django and Django REST Framework, plus a PG Diploma in Big Data Analytics. I recently published a tested Python package on PyPI and built a tool that automates data cleaning and exploratory analysis.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="gen">
+      <div class="gen-top">
+        <label for="seed">seed <input id="seed" type="number" value="42" min="0" max="999999"></label>
+        <button id="roll" type="button">New seed</button>
+      </div>
+      <pre id="out" aria-live="polite"></pre>
+      <p class="gen-note">A small illustration of seeded data generation, the idea behind DataForger: the same seed always gives the same record. This panel is not the package itself.</p>
+    </div>
+  </div>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <p class="sub">Backend work on a remote team, focused on APIs and integrations.</p>
+    <div class="job">
+      <h3>Python Backend Developer</h3>
+      <p class="where">SteelForgings Inc., Remote</p>
+      <p class="meta">Apr 2024 – Feb 2026</p>
+      <ul class="pts">
+        <li>Developed RESTful APIs with Django and Django REST Framework to support the application’s backend.</li>
+        <li>Integrated social authentication so users could register and log in with their existing social accounts.</li>
+        <li>Implemented transactional email delivery using Google SMTP for automated, event-driven user messages.</li>
+        <li>Connected the backend to Google Forms with Google Apps Script and webhooks, so form submissions reach the backend automatically.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <p class="sub">Two recent builds, both on GitHub.</p>
+    <div class="projects">
+      <article class="proj main">
+        <h3>DataForger</h3>
+        <p class="meta">Python mock data generator · Oct 2026 – Present</p>
+        <ul class="pts">
+          <li>Published a reusable Python package on PyPI that generates configurable synthetic datasets from a command-line interface and a Python API.</li>
+          <li>Supports CSV and JSON output, configurable record fields, and seeded generation for reproducible datasets.</li>
+          <li>Matches cities to the selected country when both fields are requested.</li>
+          <li>Wrote automated tests and a GitHub Actions workflow that runs them across multiple Python versions and supports package distribution.</li>
+          <li>Uses zero third-party runtime dependencies, so it is easy to install and embed.</li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>CLI</li><li>GitHub Actions</li><li>PyPI</li></ul>
+        <p class="links"><a href="https://github.com/karmanshi/dataforger">View on GitHub</a></p>
+      </article>
+      <article class="proj">
+        <h3>Automated Data Preprocessing and EDA Tool</h3>
+        <p class="meta">Aug 2026 – Sep 2026</p>
+        <p>Profiles a dataset, cleans it, and draws the right charts in one workflow. It reports shape, data types, missing values, duplicates, and key statistics.</p>
+        <p>An LLM API picks suitable charts for each column type. Cleaning covers missing-value imputation, type conversion, and IQR and Z-score outlier handling, then exports a clean CSV.</p>
+        <ul class="tags"><li>Python</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li><li>LLM API</li></ul>
+        <p class="links"><a href="https://github.com/karmanshi/data-preprocessor-automated">View on GitHub</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <p class="sub">What I use most, grouped by the kind of work.</p>
+    <dl class="skills">
+      <dt>Languages</dt><dd>Python, SQL, JavaScript</dd>
+      <dt>Backend and APIs</dt><dd>Django, Django REST Framework, REST APIs, webhooks, social authentication, SMTP email</dd>
+      <dt>Databases</dt><dd>PostgreSQL, MySQL, SQLite</dd>
+      <dt>Cloud</dt><dd>AWS Lambda, EC2, S3, RDS</dd>
+      <dt>Testing and tooling</dt><dd>Automated testing, GitHub Actions, Git, GitHub, command-line tools</dd>
+      <dt>Data</dt><dd>Pandas, NumPy, data validation, data cleaning, Matplotlib, Seaborn, Tableau, machine learning fundamentals</dd>
+      <dt>Frontend</dt><dd>ReactJS, Tailwind CSS</dd>
+    </dl>
+  </section>
+
+  <section id="background">
+    <div class="two">
+      <div>
+        <h2>Education</h2>
+        <p class="sub">Computer science, then big data.</p>
+        <div class="edu"><h3>PG Diploma in Big Data Analytics</h3><p>C-DAC, Bengaluru</p><p class="meta">Feb 2026 – Aug 2026</p></div>
+        <div class="edu"><h3>B.Tech, Computer Science Engineering</h3><p>Mahakal Institute of Technology, Ujjain</p><p class="meta">Jun 2019 – Aug 2023</p></div>
+      </div>
+      <div>
+        <h2>Certifications</h2>
+        <p class="sub">Verified on HackerRank and Databricks.</p>
+        <ul class="plain">
+          <li><a href="https://www.hackerrank.com/certificates/00e340185407">Python</a>, HackerRank</li>
+          <li><a href="https://www.hackerrank.com/certificates/eb4103213405">SQL</a>, HackerRank</li>
+          <li>Generative AI Fundamentals, Databricks</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="border-top:0;padding-bottom:0">
+    <div class="contact">
+      <h2>Looking for a Python backend developer?</h2>
+      <p>I’m open to backend roles in Bengaluru or remote. Send a message and I’ll reply.</p>
+      <div class="row">
+        <a href="mailto:karmanshishrivastava20@gmail.com">karmanshishrivastava20@gmail.com</a>
+        <a href="https://linkedin.com/in/karmanshi-shrivastava">LinkedIn</a>
+        <a href="https://github.com/karmanshi">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Karmanshi Shrivastava</div></footer>
+
+<script>
+(function(){
+  var C={India:["Bengaluru","Pune","Hyderabad","Mumbai"],Germany:["Berlin","Munich","Hamburg"],Canada:["Toronto","Vancouver","Montreal"],Brazil:["São Paulo","Recife","Curitiba"],Japan:["Tokyo","Osaka","Kyoto"]};
+  var F=["Aarav","Mira","Lukas","Sana","Noah","Yuki","Isha","Mateus","Elena","Rohan"];
+  var L=["Rao","Silva","Weber","Tanaka","Nair","Costa","Kaur","Bauer","Mehta","Lopez"];
+  function rng(s){s>>>=0;return function(){s+=0x6D2B79F5;var t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+  function gen(seed){
+    var r=rng(seed),pick=function(a){return a[Math.floor(r()*a.length)]};
+    var country=pick(Object.keys(C)),city=pick(C[country]),f=pick(F),l=pick(L);
+    var id=1000+Math.floor(r()*9000),age=21+Math.floor(r()*30);
+    var m=1+Math.floor(r()*12),d=1+Math.floor(r()*28);
+    var date="2026-"+(m<10?"0":"")+m+"-"+(d<10?"0":"")+d;
+    return [["id",id,1],["name",f+" "+l],["email",(f+"."+l).toLowerCase()+"@example.com"],["age",age,1],["country",country],["city",city],["signup_date",date]];
+  }
+  function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+  function render(){
+    var v=parseInt(document.getElementById("seed").value,10);
+    if(isNaN(v)||v<0){v=0}
+    var rows=gen(v),h='<span class="ln" style="--i:0">{</span>';
+    rows.forEach(function(x,i){
+      var val=x[2]?'<span class="n">'+esc(x[1])+'</span>':'<span class="s">"'+esc(x[1])+'"</span>';
+      h+='<span class="ln" style="--i:'+(i+1)+'">  <span class="k">"'+x[0]+'"</span>: '+val+(i<rows.length-1?",":"")+'</span>';
+    });
+    h+='<span class="ln" style="--i:'+(rows.length+1)+'">}</span>';
+    document.getElementById("out").innerHTML=h;
+  }
+  document.getElementById("seed").addEventListener("input",render);
+  document.getElementById("roll").addEventListener("click",function(){
+    document.getElementById("seed").value=Math.floor(Math.random()*100000);render();
+  });
+  document.getElementById("theme").addEventListener("click",function(){
+    var d=document.documentElement,cur=d.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    d.setAttribute("data-theme",cur==="dark"?"light":"dark");
+  });
+  render();
+})();
+</script>
+</body>
+</html>
